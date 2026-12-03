@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Community Overview</h1>
+    <p class="page-subtitle" id="dash-period-meta">Loading authorized scope and telemetry freshness...</p>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="scope-building">Building</label>
+      <select id="scope-building" class="select"></select>
+    </div>
+    <div class="field">
+      <label for="scope-meter">Meter</label>
+      <select id="scope-meter" class="select"></select>
+    </div>
+    <div class="field">
+      <label for="scope-days">Period</label>
+      <select id="scope-days" class="select">
+        <option value="1">Last 1 day</option>
+        <option value="7" selected>Last 7 days</option>
+        <option value="30">Last 30 days</option>
+        <option value="90">Last 90 days</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div id="dash-onboarding" class="banner warn hidden">
+  <div>
+    <strong>Blank Workspace Onboarding</strong> — No meters are registered yet. Visit <a href="/community">Community</a> to add buildings, floors, units, and meters, then record readings via <a href="/meters">Meters &amp; Readings</a> or <a href="/operations">Operations Device Keys</a>.
+  </div>
+</div>
+
+<section class="kpi-grid" aria-label="Key resource metrics">
+  <article class="kpi-card">
+    <span class="kpi-label">Electricity Consumption</span>
+    <span class="kpi-value elec" id="kpi-elec">—</span>
+    <span class="kpi-meta" id="kpi-elec-meta">Interval total (kWh)</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Water Consumption</span>
+    <span class="kpi-value water" id="kpi-water">—</span>
+    <span class="kpi-meta" id="kpi-water-meta">Interval total (L)</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Estimated Utility Cost</span>
+    <span class="kpi-value primary" id="kpi-cost">—</span>
+    <span class="kpi-meta" id="kpi-cost-meta">Illustrative marginal slab estimate</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Estimated Carbon &amp; Alerts</span>
+    <span class="kpi-value" id="kpi-carbon">—</span>
+    <span class="kpi-meta" id="kpi-alerts-meta">Electricity emissions · Open alerts</span>
+  </article>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Electricity Trend (kWh)</h2>
+      <a href="/analytics" class="small">Deep Analytics &amp; Forecast →</a>
+    </div>
+    <div id="dash-elec-chart" class="chart-container"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Water Trend (L)</h2>
+      <a href="/live_monitor" class="small">Open Live Monitor →</a>
+    </div>
+    <div id="dash-water-chart" class="chart-container"></div>
+  </section>
+</div>
+
+<div class="grid-3">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Open Alerts</h2>
+      <a href="/alerts" class="small">Manage Alerts →</a>
+    </div>
+    <div id="dash-alerts-list"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Saving Goals</h2>
+      <a href="/sustainability" class="small">Sustainability →</a>
+    </div>
+    <div id="dash-goals-list"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Resident Complaints</h2>
+      <a href="/complaints" class="small">Service Desk →</a>
+    </div>
+    <div id="dash-complaints-summary"></div>
+  </section>
+</div>
+{% endblock %}

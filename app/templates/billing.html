@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Bill Simulator &amp; Tariffs</h1>
+    <p class="page-subtitle">Marginal electricity slabs, kilolitre water estimate, what-if reduction modeling, and electricity-only carbon footprint.</p>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="bill-building">Building</label>
+      <select id="bill-building" class="select"></select>
+    </div>
+    <div class="field">
+      <label for="bill-days">Period</label>
+      <select id="bill-days" class="select">
+        <option value="7">7 days</option>
+        <option value="30" selected>30 days</option>
+        <option value="90">90 days</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">What-If Conservation Reduction</h2>
+      <p class="small muted mt-4">Adjust target reduction (0–100%) to recalculate full marginal electricity slabs, water costs, and avoided electricity CO₂e.</p>
+    </div>
+    <span class="kpi-value primary num" id="whatif-pct-display">0%</span>
+  </div>
+  <label for="whatif-slider" class="sr-only">What-if reduction percentage</label>
+  <input id="whatif-slider" type="range" min="0" max="100" step="1" value="0" class="range-input" />
+</section>
+
+<section class="kpi-grid" aria-label="Billing and savings summary">
+  <article class="kpi-card">
+    <span class="kpi-label">Current Estimated Bill</span>
+    <span class="kpi-value" id="bill-current-total">—</span>
+    <span class="kpi-meta" id="bill-current-split"></span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Projected Bill (After Reduction)</span>
+    <span class="kpi-value primary" id="bill-projected-total">—</span>
+    <span class="kpi-meta" id="bill-projected-split"></span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Estimated Cost Savings</span>
+    <span class="kpi-value elec" id="bill-savings-total">—</span>
+    <span class="kpi-meta" id="bill-savings-split"></span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Avoided Emissions (Electricity)</span>
+    <span class="kpi-value water" id="bill-carbon-avoided">—</span>
+    <span class="kpi-meta" id="bill-carbon-meta"></span>
+  </article>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Marginal Electricity Slab Breakdown</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Slab Tier</th>
+            <th class="num">Current kWh</th>
+            <th class="num">Current Cost (INR)</th>
+            <th class="num">Projected kWh</th>
+            <th class="num">Projected Cost (INR)</th>
+          </tr>
+        </thead>
+        <tbody id="bill-slabs-body"></tbody>
+      </table>
+    </div>
+    <ul id="bill-assumptions" class="small muted mt-12"></ul>
+  </section>
+
+  <section class="panel" data-roles="admin">
+    <div class="panel-header">
+      <h2 class="panel-title">Community Tariff Settings (Administrator)</h2>
+    </div>
+    <form id="tariff-form" class="form-grid">
+      <div class="field">
+        <label for="tf-e1">Slab 1: 0–100 kWh (INR/kWh)</label>
+        <input id="tf-e1" type="number" step="0.01" min="0" class="input num" required />
+      </div>
+      <div class="field">
+        <label for="tf-e2">Slab 2: 100–300 kWh (INR/kWh)</label>
+        <input id="tf-e2" type="number" step="0.01" min="0" class="input num" required />
+      </div>
+      <div class="field">
+        <label for="tf-e3">Slab 3: &gt;300 kWh (INR/kWh)</label>
+        <input id="tf-e3" type="number" step="0.01" min="0" class="input num" required />
+      </div>
+      <div class="field">
+        <label for="tf-water">Water Rate (INR/kL)</label>
+        <input id="tf-water" type="number" step="0.01" min="0" class="input num" required />
+      </div>
+      <div class="field">
+        <label for="tf-co2">Grid Emission Factor (kgCO₂e/kWh)</label>
+        <input id="tf-co2" type="number" step="0.01" min="0" class="input num" required />
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Save Tariffs</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Live Telemetry Monitor</h1>
+    <p class="page-subtitle">Authenticated cursor-based WebSocket stream (<code>/ws/live</code>) delivering initial 12 readings and bounded pages without skipping bursts.</p>
+  </div>
+  <div class="toolbar">
+    <span class="small mono" id="ws-status-text"><span class="live-dot" id="ws-status-dot"></span>Connecting...</span>
+    <button type="button" id="ws-reconnect-btn" class="btn btn-sm">Reconnect</button>
+  </div>
+</div>
+
+<section class="panel" data-roles="admin,facility_manager" id="simulator-panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Demo Incident Simulator</h2>
+      <p class="small muted m-top-2">Enabled strictly on DEMO workspaces. Writes realistic consumption into empty past hourly slots without overwriting history, then runs causal anomaly detection.</p>
+    </div>
+  </div>
+  <div id="sim-real-notice" class="banner warn hidden">
+    This is a REAL workspace. Demo simulation is disabled server-side.
+  </div>
+  <form id="simulator-form" class="form-grid">
+    <div class="field">
+      <label for="sim-meter">Authorized Meter</label>
+      <select id="sim-meter" class="select" required></select>
+    </div>
+    <div class="field">
+      <label for="sim-scenario">Scenario</label>
+      <select id="sim-scenario" class="select" required>
+        <option value="normal">Normal Consumption (1 hour)</option>
+        <option value="spike">Consumption Spike (1 hour)</option>
+        <option value="leak">Possible Water Leak (3 consecutive hours, water meters only)</option>
+      </select>
+    </div>
+    <div class="field">
+      <button type="submit" id="sim-submit-btn" class="btn btn-primary">Generate Demo Event</button>
+    </div>
+  </form>
+  <div id="sim-result" class="banner hidden mt-12"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Live Reading Feed</h2>
+    <span class="small muted mono" id="ws-cursor-label">Cursor: —</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Timestamp (UTC)</th>
+          <th>Meter</th>
+          <th>Location</th>
+          <th>Resource</th>
+          <th class="num">Consumption</th>
+          <th>Source</th>
+          <th>Scenario</th>
+        </tr>
+      </thead>
+      <tbody id="live-feed-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

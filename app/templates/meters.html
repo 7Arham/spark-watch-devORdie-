@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Meters &amp; Readings</h1>
+    <p class="page-subtitle">Record UTC hour-aligned interval consumption (kWh / L), validate CSV batches via dry-run preview before commit, and inspect recent readings.</p>
+  </div>
+</div>
+
+<div class="grid-2" data-roles="admin,facility_manager">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Manual Interval Reading</h2>
+    </div>
+    <p class="small muted mb-12">Values represent hourly interval consumption (not cumulative register totals). Manual entries are user-supplied, not certified sensor measurements.</p>
+    <form id="manual-reading-form" class="form-grid">
+      <div class="field">
+        <label for="mr-meter">Meter</label>
+        <select id="mr-meter" class="select" required></select>
+      </div>
+      <div class="field">
+        <label for="mr-ts">UTC Hour Start (ISO-8601)</label>
+        <input id="mr-ts" type="text" class="input mono" required placeholder="2026-10-01T10:00:00Z" />
+      </div>
+      <div class="field">
+        <label for="mr-value">Consumption (kWh or L)</label>
+        <input id="mr-value" type="number" step="any" min="0" class="input num" required placeholder="18.5" />
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Record Reading</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">CSV Batch Import (Preview &amp; Atomic Commit)</h2>
+      <button type="button" id="csv-template-btn" class="btn btn-sm">Download Template</button>
+    </div>
+    <p class="small muted mb-12">Required exact header: <code>meter_id,timestamp,value</code> (max 5,000 rows). Preview validates without writing; commit is atomic with zero partial writes.</p>
+    <div class="field mb-12">
+      <label for="csv-file-input">Choose CSV File (optional)</label>
+      <input id="csv-file-input" type="file" accept=".csv,text/csv" class="input" />
+    </div>
+    <div class="field mb-12">
+      <label for="csv-text-input">CSV Content</label>
+      <textarea id="csv-text-input" class="textarea mono" placeholder="meter_id,timestamp,value&#10;1,2026-10-01T10:00:00Z,15.4"></textarea>
+    </div>
+    <div class="toolbar">
+      <button type="button" id="csv-preview-btn" class="btn">Validate Preview</button>
+      <button type="button" id="csv-commit-btn" class="btn btn-primary" disabled>Confirm &amp; Import Batch</button>
+    </div>
+    <div id="csv-preview-result" class="mt-12"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Recent Authorized Readings</h2>
+    <div class="toolbar">
+      <div class="field">
+        <label for="readings-filter-meter" class="sr-only">Filter by Meter</label>
+        <select id="readings-filter-meter" class="select"></select>
+      </div>
+      <button type="button" id="readings-refresh-btn" class="btn btn-sm">Refresh</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp (UTC)</th>
+          <th>Meter</th>
+          <th>Location</th>
+          <th>Resource</th>
+          <th class="num">Consumption</th>
+          <th>Source</th>
+          <th>Scenario</th>
+        </tr>
+      </thead>
+      <tbody id="readings-table-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

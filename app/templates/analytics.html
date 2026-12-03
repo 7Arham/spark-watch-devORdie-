@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Analytics &amp; Adaptive Forecasting</h1>
+    <p class="page-subtitle" id="analytics-meta">Explore UTC-aligned consumption trends, building comparisons, society forecasts, and independent CSV dataset forecasting.</p>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="scope-building">Building</label>
+      <select id="scope-building" class="select"></select>
+    </div>
+    <div class="field">
+      <label for="scope-meter">Meter</label>
+      <select id="scope-meter" class="select"></select>
+    </div>
+    <div class="field">
+      <label for="scope-days">Period</label>
+      <select id="scope-days" class="select">
+        <option value="1">1 day</option>
+        <option value="7" selected>7 days</option>
+        <option value="30">30 days</option>
+        <option value="90">90 days</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="analytics-group">Grouping</label>
+      <select id="analytics-group" class="select">
+        <option value="hourly">Hourly</option>
+        <option value="daily" selected>Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Electricity Consumption (kWh)</h2>
+      <span class="small muted" id="analytics-elec-total"></span>
+    </div>
+    <div id="analytics-elec-chart" class="chart-container"></div>
+  </section>
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Water Consumption (L)</h2>
+      <span class="small muted" id="analytics-water-total"></span>
+    </div>
+    <div id="analytics-water-chart" class="chart-container"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Building Comparison</h2>
+    <span class="small muted">Electricity (kWh) and Water (L) shown separately — units are never mixed.</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Building</th>
+          <th>Type</th>
+          <th class="num">Electricity (kWh)</th>
+          <th class="num">Electricity Readings</th>
+          <th class="num">Water (L)</th>
+          <th class="num">Water Readings</th>
+        </tr>
+      </thead>
+      <tbody id="analytics-building-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="society-forecast-section">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Society-Specific 30-Day Forecast</h2>
+      <p class="small muted m-top-3">Trains chronologically on this community's complete UTC days for the selected scope (weekday baseline vs Random Forest).</p>
+    </div>
+    <button type="button" id="run-society-forecast-btn" class="btn btn-primary">Run Society Forecast</button>
+  </div>
+  <div id="society-forecast-output" class="grid-2"></div>
+</section>
+
+<section class="panel" id="custom-forecast-section">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Custom CSV Dataset Forecast (Independent, Not Saved)</h2>
+      <p class="small muted m-top-3">Upload or paste Daily (<code>date,value</code>) or Hourly (<code>timestamp_utc,meter_code,resource,value[,building,unit]</code>) CSV to train and evaluate an independent 30-day model without modifying database records.</p>
+    </div>
+  </div>
+  <form id="custom-forecast-form" class="form-grid mb-14">
+    <div class="field">
+      <label for="cf-file">Upload CSV File (optional)</label>
+      <input id="cf-file" type="file" accept=".csv,text/csv" class="input" />
+    </div>
+    <div class="field">
+      <label for="cf-resource">Resource</label>
+      <select id="cf-resource" class="select">
+        <option value="electricity">Electricity (kWh)</option>
+        <option value="water">Water (L)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cf-building">Building Filter (exact, hourly only)</label>
+      <input id="cf-building" type="text" class="input" placeholder="Optional building name" />
+    </div>
+    <div class="field">
+      <button type="submit" id="cf-run-btn" class="btn btn-primary">Run Custom Forecast</button>
+    </div>
+  </form>
+  <div class="field mb-14">
+    <label for="cf-csv-text">Or paste CSV text directly</label>
+    <textarea id="cf-csv-text" class="textarea mono" placeholder="date,value&#10;2026-08-01,1250.5&#10;2026-08-02,1310.2"></textarea>
+  </div>
+  <div id="custom-forecast-output"></div>
+</section>
+{% endblock %}

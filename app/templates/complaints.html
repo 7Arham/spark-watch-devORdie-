@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Community Complaints &amp; Service Desk</h1>
+    <p class="page-subtitle">Submit utility or maintenance issues, track chronological resolution updates, and collaborate with authorized property staff.</p>
+  </div>
+</div>
+
+<section class="kpi-grid" aria-label="Complaint status counts">
+  <article class="kpi-card">
+    <span class="kpi-label">Open</span>
+    <span class="kpi-value elec" id="comp-cnt-open">—</span>
+    <span class="kpi-meta">Awaiting triage or action</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Work in progress</span>
+    <span class="kpi-value water" id="comp-cnt-progress">—</span>
+    <span class="kpi-meta">Assigned and active</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Resolved</span>
+    <span class="kpi-value primary" id="comp-cnt-resolved">—</span>
+    <span class="kpi-meta">Completed with notes</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Total Scoped Tickets</span>
+    <span class="kpi-value" id="comp-cnt-total">—</span>
+    <span class="kpi-meta">Private per role &amp; tenant</span>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Submit New Complaint</h2>
+  </div>
+  <form id="complaint-create-form" class="form-grid">
+    <div class="field">
+      <label for="cmp-unit">Unit</label>
+      <select id="cmp-unit" class="select" required></select>
+    </div>
+    <div class="field">
+      <label for="cmp-category">Category</label>
+      <select id="cmp-category" class="select">
+        <option value="electricity">Electricity</option>
+        <option value="water">Water</option>
+        <option value="meter">Meter</option>
+        <option value="maintenance" selected>Maintenance</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cmp-priority">Priority</label>
+      <select id="cmp-priority" class="select">
+        <option value="low">Low</option>
+        <option value="normal" selected>Normal</option>
+        <option value="high">High</option>
+        <option value="urgent">Urgent</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cmp-title">Short Title</label>
+      <input id="cmp-title" class="input" required minlength="3" maxlength="160" placeholder="e.g. Water pressure drop in Wing A1" />
+    </div>
+    <div class="field span-full">
+      <label for="cmp-desc">Detailed Description (minimum 10 characters)</label>
+      <textarea id="cmp-desc" class="textarea" required minlength="10" maxlength="3000" placeholder="Describe the issue, location, and when it started..."></textarea>
+    </div>
+    <div class="field">
+      <button type="submit" class="btn btn-primary">Submit Complaint</button>
+    </div>
+  </form>
+</section>
+
+<div class="grid-split">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Tickets</h2>
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Filter complaints by status">
+          <button type="button" class="active" data-cmp-status="">All</button>
+          <button type="button" data-cmp-status="open">Open</button>
+          <button type="button" data-cmp-status="in_progress">Work in progress</button>
+          <button type="button" data-cmp-status="resolved">Resolved</button>
+        </div>
+        <label for="cmp-search" class="sr-only">Search complaints</label>
+        <input id="cmp-search" type="search" class="input search-sm" placeholder="Search title or category..." />
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title &amp; Location</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Assignee</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="complaints-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="complaint-detail-panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Ticket Detail &amp; Timeline</h2>
+    </div>
+    <div id="complaint-detail-content" class="empty-state">
+      <strong>Select a ticket</strong>
+      <p>Choose a complaint from the list to view full details, timeline history, comments, and staff actions.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}

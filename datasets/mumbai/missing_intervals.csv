@@ -1,0 +1,13 @@
+meter_code,timestamp_utc,reason
+MUM-AND-E,2025-05-01T20:00:00Z,sensor_outage
+MUM-AND-E,2025-05-01T21:00:00Z,sensor_outage
+MUM-AND-E,2025-05-01T22:00:00Z,sensor_outage
+MUM-AND-E,2025-05-01T23:00:00Z,sensor_outage
+MUM-BKC-E,2025-08-01T12:00:00Z,gateway_disconnect
+MUM-BKC-E,2025-08-01T13:00:00Z,gateway_disconnect
+MUM-BKC-E,2025-08-01T14:00:00Z,gateway_disconnect
+MUM-BKC-E,2025-08-01T15:00:00Z,gateway_disconnect
+MUM-POW-W,2025-10-15T12:00:00Z,sensor_outage
+MUM-POW-W,2025-10-15T13:00:00Z,sensor_outage
+MUM-POW-W,2025-10-15T14:00:00Z,sensor_outage
+MUM-POW-W,2025-10-15T15:00:00Z,sensor_outage

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Local databases & backups
+spark_watch.db
+spark_watch.db-shm
+spark_watch.db-wal
+*.db.bak*
+backups/
+.env
+
+# Node / tooling / screenshots
+node_modules/
+dist/
+.playwright-cli/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Reports &amp; Authorised CSV Export</h1>
+    <p class="page-subtitle">Scoped daily, weekly, and monthly consumption summaries with formula-injection-protected CSV download.</p>
+  </div>
+  <div class="toolbar">
+    <div class="field">
+      <label for="rep-building">Building</label>
+      <select id="rep-building" class="select"></select>
+    </div>
+    <div class="field">
+      <label for="rep-days">Period</label>
+      <select id="rep-days" class="select">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="90">Last 90 days</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="rep-group">Summary Bucket</label>
+      <select id="rep-group" class="select">
+        <option value="daily" selected>Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+    <button type="button" id="rep-download-btn" class="btn btn-primary">Download CSV Report</button>
+    <button type="button" id="rep-print-btn" class="btn no-print">Print Summary</button>
+  </div>
+</div>
+
+<section class="kpi-grid">
+  <article class="kpi-card">
+    <span class="kpi-label">Electricity Total</span>
+    <span class="kpi-value elec" id="rep-elec-total">—</span>
+    <span class="kpi-meta" id="rep-elec-cost"></span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Water Total</span>
+    <span class="kpi-value water" id="rep-water-total">—</span>
+    <span class="kpi-meta" id="rep-water-cost"></span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Estimated Carbon</span>
+    <span class="kpi-value" id="rep-carbon">—</span>
+    <span class="kpi-meta">Electricity only</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Telemetry Coverage</span>
+    <span class="kpi-value primary" id="rep-coverage">—</span>
+    <span class="kpi-meta" id="rep-sources"></span>
+  </article>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Electricity Summary Table (kWh)</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>UTC Period</th><th class="num">Readings</th><th class="num">Total (kWh)</th></tr>
+        </thead>
+        <tbody id="rep-elec-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Water Summary Table (L)</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>UTC Period</th><th class="num">Readings</th><th class="num">Total (L)</th></tr>
+        </thead>
+        <tbody id="rep-water-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

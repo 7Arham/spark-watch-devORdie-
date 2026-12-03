@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="login-shell">
+  <section class="login-card" aria-labelledby="login-heading">
+    <div class="login-brand">
+      <img src="/static/icons/spark.svg" alt="Spark Watch logo" width="40" height="40" />
+      <div>
+        <h1 id="login-heading">Spark Watch</h1>
+        <p class="small muted m-top-2">Monitor smarter. Detect earlier. Consume responsibly.</p>
+      </div>
+    </div>
+
+    <div id="login-error" class="banner error hidden" role="alert"></div>
+
+    <div>
+      <p class="small muted m-bottom-8">Local demo account email shortcuts (enter your setup password below):</p>
+      <div class="shortcut-grid">
+        <button type="button" class="shortcut-btn" data-demo-email="admin@sparkwatch.local">
+          <span class="shortcut-role">Administrator</span>
+          <span class="shortcut-email">admin@sparkwatch.local</span>
+        </button>
+        <button type="button" class="shortcut-btn" data-demo-email="manager@sparkwatch.local">
+          <span class="shortcut-role">Facility Manager</span>
+          <span class="shortcut-email">manager@sparkwatch.local</span>
+        </button>
+        <button type="button" class="shortcut-btn" data-demo-email="resident@sparkwatch.local">
+          <span class="shortcut-role">Resident</span>
+          <span class="shortcut-email">resident@sparkwatch.local</span>
+        </button>
+      </div>
+    </div>
+
+    <form id="login-form" class="field login-form-stack" novalidate>
+      <div class="field">
+        <label for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" class="input" autocomplete="username" required placeholder="admin@sparkwatch.local" />
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" class="input" autocomplete="current-password" required placeholder="Enter your password" />
+      </div>
+      <button type="submit" id="login-submit" class="btn btn-primary w-full">Sign In</button>
+    </form>
+
+    <div class="row-between small muted login-footer-row">
+      <span>Need a real workspace? Sign in as Admin and visit Operations.</span>
+      <button type="button" id="theme-toggle" class="btn btn-sm">Light Theme</button>
+    </div>
+  </section>
+</main>
+{% endblock %}

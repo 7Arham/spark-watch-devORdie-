@@ -1,0 +1,100 @@
+{
+  "version": "3.0.0",
+  "evaluated_at_utc": "2026-12-02T19:04:13Z",
+  "anomaly_evaluation": {
+    "dataset": "campus_60d_synthetic",
+    "seed": 42,
+    "days": 60,
+    "warmup_days": 10,
+    "evaluated_samples": 19184,
+    "injected_anomalies": 17,
+    "confusion_matrix": {
+      "tp": 17,
+      "fp": 0,
+      "fn": 0,
+      "tn": 19167
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "campus_forecast_evaluation": {
+    "electricity": {
+      "available": true,
+      "model": "random_forest",
+      "training_days": 59,
+      "test_days": 8,
+      "test_mae": 174.4873,
+      "test_rmse": 196.3647,
+      "test_wape": 0.048813,
+      "validation_mae": 56.8788,
+      "candidate_scores": {
+        "weekday_baseline_val_mae": 373.8537,
+        "random_forest_val_mae": 56.8788
+      }
+    },
+    "water": {
+      "available": true,
+      "model": "random_forest",
+      "training_days": 59,
+      "test_days": 8,
+      "test_mae": 3547.5615,
+      "test_rmse": 4491.4451,
+      "test_wape": 0.058589,
+      "validation_mae": 1181.0795,
+      "candidate_scores": {
+        "weekday_baseline_val_mae": 5969.6927,
+        "random_forest_val_mae": 1181.0795
+      }
+    }
+  },
+  "independent_daily_holdout_evaluation": {
+    "dataset": "independent_daily_270_plus_30_synthetic",
+    "selected_model": "random_forest",
+    "internal_test_mae": 68.5878,
+    "internal_test_rmse": 94.3885,
+    "internal_test_wape": 0.050145,
+    "external_30d_holdout_days": 30,
+    "external_30d_mae": 45.607,
+    "external_30d_rmse": 53.9684,
+    "external_30d_wape": 0.035868,
+    "weekday_baseline_30d_mae": 109.7631,
+    "weekday_baseline_30d_rmse": 120.5427,
+    "weekday_baseline_30d_wape": 0.086325
+  },
+  "mumbai_forecast_evaluation": {
+    "dataset": "mumbai_365d_synthetic",
+    "electricity": {
+      "model": "random_forest",
+      "training_days": 363,
+      "test_days": 54,
+      "incomplete_days": 2,
+      "test_mae": 62.3575,
+      "test_rmse": 78.569,
+      "test_wape": 0.01237,
+      "candidate_scores": {
+        "weekday_baseline_val_mae": 118.9315,
+        "random_forest_val_mae": 37.2183
+      }
+    },
+    "water": {
+      "model": "weekday_baseline",
+      "training_days": 364,
+      "test_days": 54,
+      "incomplete_days": 1,
+      "test_mae": 812.3758,
+      "test_rmse": 988.861,
+      "test_wape": 0.00959,
+      "candidate_scores": {
+        "weekday_baseline_val_mae": 1147.206,
+        "random_forest_val_mae": 1848.7558
+      }
+    }
+  },
+  "limitations": [
+    "All metrics above are measured on deterministic synthetic datasets, NOT real field telemetry.",
+    "CORE anomaly detector targets high-side consumption anomalies and sustained elevated water flow; low consumption, stuck sensors, and gradual drift are outside CORE.",
+    "Weather columns in the Mumbai synthetic package are ignored by the CORE calendar-only forecaster.",
+    "Descriptive 90th-percentile residual bands require >= 20 untouched holdout days and are not guaranteed statistical confidence intervals."
+  ]
+}

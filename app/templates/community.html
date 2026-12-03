@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Community Asset Hierarchy</h1>
+    <p class="page-subtitle">Buildings, floors, units, and registered electricity/water meters within your authorized scope.</p>
+  </div>
+</div>
+
+<section class="panel" data-roles="admin" id="community-admin-forms">
+  <div class="panel-header">
+    <h2 class="panel-title">Add Community Assets (Administrator)</h2>
+  </div>
+  <div class="grid-2">
+    <form id="form-add-building" class="form-grid">
+      <div class="field">
+        <label for="bldg-name">Building Name</label>
+        <input id="bldg-name" class="input" required placeholder="e.g. Tower C" />
+      </div>
+      <div class="field">
+        <label for="bldg-kind">Building Type</label>
+        <select id="bldg-kind" class="select">
+          <option value="residential">Residential</option>
+          <option value="hostel">Hostel</option>
+          <option value="academic">Academic</option>
+          <option value="office">Office</option>
+          <option value="labs">Research Labs</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="retail">Retail</option>
+        </select>
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Add Building</button>
+      </div>
+    </form>
+
+    <form id="form-add-floor" class="form-grid">
+      <div class="field">
+        <label for="floor-building">Building</label>
+        <select id="floor-building" class="select" required></select>
+      </div>
+      <div class="field">
+        <label for="floor-number">Floor Number</label>
+        <input id="floor-number" type="number" class="input" required value="1" />
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Add Floor</button>
+      </div>
+    </form>
+
+    <form id="form-add-unit" class="form-grid">
+      <div class="field">
+        <label for="unit-floor">Floor</label>
+        <select id="unit-floor" class="select" required></select>
+      </div>
+      <div class="field">
+        <label for="unit-name">Unit / Wing Name</label>
+        <input id="unit-name" class="input" required placeholder="e.g. Apt 101" />
+      </div>
+      <div class="field">
+        <label for="unit-occupants">Occupants</label>
+        <input id="unit-occupants" type="number" min="0" class="input" value="4" />
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Add Unit</button>
+      </div>
+    </form>
+
+    <form id="form-add-meter" class="form-grid">
+      <div class="field">
+        <label for="meter-unit">Unit</label>
+        <select id="meter-unit" class="select" required></select>
+      </div>
+      <div class="field">
+        <label for="meter-code">Meter Code (Unique)</label>
+        <input id="meter-code" class="input mono" required placeholder="e.g. TC-F1-E" />
+      </div>
+      <div class="field">
+        <label for="meter-resource">Resource</label>
+        <select id="meter-resource" class="select">
+          <option value="electricity">Electricity (kWh)</option>
+          <option value="water">Water (L)</option>
+        </select>
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Add Meter</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Authorized Asset Inventory</h2>
+    <span class="small muted" id="community-summary-count"></span>
+  </div>
+  <div id="community-tree" class="tree-list"></div>
+</section>
+{% endblock %}

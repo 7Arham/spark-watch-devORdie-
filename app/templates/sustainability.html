@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Sustainability Goals &amp; Eco Ranking</h1>
+    <p class="page-subtitle">Equal-window reduction targets, descriptive sustainability rating (never rewarding missing telemetry), and 7-day improvement leaderboard.</p>
+  </div>
+</div>
+
+<section class="kpi-grid" aria-label="Descriptive sustainability rating">
+  <article class="kpi-card">
+    <span class="kpi-label">Descriptive Rating</span>
+    <span class="kpi-value primary" id="sust-score">—</span>
+    <span class="kpi-meta" id="sust-band">Evaluating...</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">7-Day Telemetry Coverage</span>
+    <span class="kpi-value" id="sust-coverage">—</span>
+    <span class="kpi-meta">Weight: 50% of index</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Alert Resolution Hygiene</span>
+    <span class="kpi-value" id="sust-alerts">—</span>
+    <span class="kpi-meta">Weight: 30% of index</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Verified Goal Progress</span>
+    <span class="kpi-value" id="sust-goals-comp">—</span>
+    <span class="kpi-meta">Weight: 20% of index</span>
+  </article>
+</section>
+
+<p class="small muted" id="sust-formula-note"></p>
+
+<section class="panel" data-roles="admin">
+  <div class="panel-header">
+    <h2 class="panel-title">Create Saving Goal (Administrator)</h2>
+  </div>
+  <form id="goal-form" class="form-grid">
+    <div class="field">
+      <label for="goal-resource">Resource</label>
+      <select id="goal-resource" class="select">
+        <option value="electricity">Electricity (kWh)</option>
+        <option value="water">Water (L)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="goal-target">Target Reduction (%)</label>
+      <input id="goal-target" type="number" step="0.5" min="0.5" max="100" value="10" class="input num" required />
+    </div>
+    <div class="field">
+      <label for="goal-days">Duration (Days)</label>
+      <input id="goal-days" type="number" min="1" max="365" value="30" class="input num" required />
+    </div>
+    <div class="field">
+      <label for="goal-start">Start UTC Date</label>
+      <input id="goal-start" type="date" class="input" />
+    </div>
+    <div class="field">
+      <button type="submit" class="btn btn-primary">Create Goal</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Active Saving Goals</h2>
+  </div>
+  <div id="goals-list" class="tree-list"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">7-Day Improvement Leaderboard</h2>
+      <p class="small muted mt-4" id="leaderboard-meta"></p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3 class="panel-title mb-12">Electricity Improvement (%)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Building / Unit</th>
+              <th class="num">Prior 7d (kWh)</th>
+              <th class="num">Recent 7d (kWh)</th>
+              <th class="num">Improvement</th>
+            </tr>
+          </thead>
+          <tbody id="lb-elec-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3 class="panel-title mb-12">Water Improvement (%)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Building / Unit</th>
+              <th class="num">Prior 7d (L)</th>
+              <th class="num">Recent 7d (L)</th>
+              <th class="num">Improvement</th>
+            </tr>
+          </thead>
+          <tbody id="lb-water-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="lb-excluded" class="mt-12 small muted"></div>
+</section>
+{% endblock %}

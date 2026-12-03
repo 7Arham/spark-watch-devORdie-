@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Operations Centre</h1>
+    <p class="page-subtitle">Meter reliability health, maintenance work orders with 24-hour repair verification, device ingestion keys, staff provisioning, real workspaces, and audit trail.</p>
+  </div>
+</div>
+
+<section class="kpi-grid" aria-label="Meter health summary">
+  <article class="kpi-card">
+    <span class="kpi-label">Registered Meters</span>
+    <span class="kpi-value" id="ops-cnt-reg">—</span>
+    <span class="kpi-meta">In authorized scope</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Reporting (Fresh &le;2h)</span>
+    <span class="kpi-value primary" id="ops-cnt-rep">—</span>
+    <span class="kpi-meta">Active telemetry</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Stale (&gt;2h Behind)</span>
+    <span class="kpi-value elec" id="ops-cnt-stale">—</span>
+    <span class="kpi-meta">Check gateway or upload</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">No Data Yet</span>
+    <span class="kpi-value danger" id="ops-cnt-nodata">—</span>
+    <span class="kpi-meta">Distinct from measured zero</span>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Meter Reliability &amp; 24-Hour Coverage</h2>
+    <button type="button" id="ops-refresh-btn" class="btn btn-sm">Refresh</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Meter</th>
+          <th>Location</th>
+          <th>Resource</th>
+          <th>Status</th>
+          <th>Latest UTC</th>
+          <th class="num">24h Coverage</th>
+          <th>Last Device Key Activity</th>
+        </tr>
+      </thead>
+      <tbody id="ops-health-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Maintenance Work Orders &amp; Repair Verification</h2>
+    <div class="segmented" role="group" aria-label="Filter work orders">
+      <button type="button" class="active" data-wo-status="">All</button>
+      <button type="button" data-wo-status="open">Open</button>
+      <button type="button" data-wo-status="in_progress">In Progress</button>
+      <button type="button" data-wo-status="closed">Closed</button>
+    </div>
+  </div>
+  <form id="wo-create-form" class="form-grid mb-14">
+    <div class="field">
+      <label for="wo-meter">Meter</label>
+      <select id="wo-meter" class="select" required></select>
+    </div>
+    <div class="field">
+      <label for="wo-title">Work Order Title</label>
+      <input id="wo-title" class="input" required placeholder="Inspect valve / check load spike" />
+    </div>
+    <div class="field">
+      <label for="wo-priority">Priority</label>
+      <select id="wo-priority" class="select">
+        <option value="low">Low</option>
+        <option value="normal" selected>Normal</option>
+        <option value="high">High</option>
+        <option value="urgent">Urgent</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="wo-assignee">Technician / Assignee Label</label>
+      <input id="wo-assignee" class="input" placeholder="e.g. Plumbing Crew A" />
+    </div>
+    <div class="field">
+      <label for="wo-due">Due Date (optional)</label>
+      <input id="wo-due" type="date" class="input" />
+    </div>
+    <div class="field">
+      <button type="submit" class="btn btn-primary">Create Work Order</button>
+    </div>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Meter &amp; Alert</th>
+          <th>Title &amp; Notes</th>
+          <th>Priority</th>
+          <th>Assignee</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ops-orders-body"></tbody>
+    </table>
+  </div>
+  <div id="wo-verification-box" class="banner hidden mt-12"></div>
+</section>
+
+<div class="grid-2" data-roles="admin">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Device Ingestion Keys (X-Device-Key)</h2>
+    </div>
+    <form id="device-key-form" class="form-grid mb-12">
+      <div class="field">
+        <label for="dk-meter">Target Meter</label>
+        <select id="dk-meter" class="select" required></select>
+      </div>
+      <div class="field">
+        <label for="dk-label">Gateway Label</label>
+        <input id="dk-label" class="input" required placeholder="Modbus Gateway Wing A1" />
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Generate Key</button>
+      </div>
+    </form>
+    <div id="dk-once-banner" class="banner warn hidden mb-12"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Meter</th>
+            <th>Label</th>
+            <th>Status</th>
+            <th>Last Seen</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ops-devices-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Staff &amp; Resident Provisioning</h2>
+    </div>
+    <form id="staff-form" class="form-grid mb-12">
+      <div class="field">
+        <label for="st-email">Email</label>
+        <input id="st-email" type="email" class="input" required placeholder="tech@property.local" />
+      </div>
+      <div class="field">
+        <label for="st-password">Password (min 12 chars)</label>
+        <input id="st-password" type="password" minlength="12" class="input" required />
+      </div>
+      <div class="field">
+        <label for="st-role">Role</label>
+        <select id="st-role" class="select">
+          <option value="facility_manager">Facility Manager (Building)</option>
+          <option value="resident">Resident (Unit)</option>
+        </select>
+      </div>
+      <div class="field" id="st-building-wrap">
+        <label for="st-building">Assigned Building</label>
+        <select id="st-building" class="select"></select>
+      </div>
+      <div class="field hidden" id="st-unit-wrap">
+        <label for="st-unit">Assigned Unit</label>
+        <select id="st-unit" class="select"></select>
+      </div>
+      <div class="field">
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </div>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Email</th><th>Role</th><th>Authorized Scope</th></tr>
+        </thead>
+        <tbody id="ops-staff-body"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="panel" data-roles="admin">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Create Blank Real Workspace (Isolated Property)</h2>
+      <p class="small muted mt-4">Creates a separate REAL tenant with zero demo rows, disabled demo simulation, and its own administrator account.</p>
+    </div>
+  </div>
+  <form id="workspace-form" class="form-grid">
+    <div class="field">
+      <label for="ws-name">Property / Community Name</label>
+      <input id="ws-name" class="input" required placeholder="e.g. Oakridge Towers" />
+    </div>
+    <div class="field">
+      <label for="ws-tz">Timezone</label>
+      <input id="ws-tz" class="input" value="Asia/Kolkata" required />
+    </div>
+    <div class="field">
+      <label for="ws-email">New Admin Email</label>
+      <input id="ws-email" type="email" class="input" required placeholder="admin@oakridge.local" />
+    </div>
+    <div class="field">
+      <label for="ws-pass">New Admin Password (min 12 chars)</label>
+      <input id="ws-pass" type="password" minlength="12" class="input" required />
+    </div>
+    <div class="field">
+      <button type="submit" class="btn btn-primary">Create Real Workspace</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="panel-title">Operations Audit Trail</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp (UTC)</th>
+          <th>Actor</th>
+          <th>Action</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody id="ops-audit-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

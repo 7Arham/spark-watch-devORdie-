@@ -1,0 +1,13 @@
+meter_code,building,building_type,occupants,resource,unit
+MUM-AND-E,Andheri Residences,residential,220,electricity,kWh
+MUM-AND-W,Andheri Residences,residential,220,water,L
+MUM-BKC-E,BKC Corporate Tower,office,310,electricity,kWh
+MUM-BKC-W,BKC Corporate Tower,office,310,water,L
+MUM-POW-E,Powai Student Hostel,hostel,180,electricity,kWh
+MUM-POW-W,Powai Student Hostel,hostel,180,water,L
+MUM-DAD-E,Dadar Retail Arcade,retail,140,electricity,kWh
+MUM-DAD-W,Dadar Retail Arcade,retail,140,water,L
+MUM-PAR-E,Parel Healthcare Wing,healthcare,160,electricity,kWh
+MUM-PAR-W,Parel Healthcare Wing,healthcare,160,water,L
+MUM-CHE-E,Chembur Mixed Society,mixed_residential,195,electricity,kWh
+MUM-CHE-W,Chembur Mixed Society,mixed_residential,195,water,L

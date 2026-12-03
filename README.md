@@ -1,5 +1,6 @@
 # Spark Watch
-
+#deployed link : 
+https://spark-watch.onrender.com
 **Monitor smarter. Detect earlier. Consume responsibly.**
 
 Spark Watch is a Community & Operational Resource Intelligence Platform for residential societies, campuses, offices, and multi-building properties. It closes the full operational loop:
